@@ -35,11 +35,20 @@ const TodoApp = ({ hasuraUrl }) => {
 
   return (
     <div className="app-shell min-h-screen" data-accent={accent} data-theme={theme} style={{ colorScheme: theme }}>
-      <header className="theme-header min-h-[76px] border-b">
+      <a
+        className="theme-surface theme-accent-text sr-only fixed left-4 top-4 z-[60] rounded-xl border px-4 py-3 text-sm font-bold focus:not-sr-only"
+        href="#main-content"
+      >
+        Skip to main content
+      </a>
+      <header className="theme-header sticky top-0 z-40 min-h-[72px] border-b backdrop-blur-xl">
         <div className="mx-auto flex min-h-[76px] max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className="theme-text-primary flex items-center gap-3 text-lg font-extrabold tracking-tight" aria-label="Taskflow home">
-            <span className="theme-accent-button theme-accent-shadow grid h-[34px] w-[34px] place-items-center rounded-xl text-lg font-extrabold" aria-hidden="true">✓</span>
-            <span>Taskflow</span>
+          <div className="flex items-center gap-3">
+            <span className="theme-accent-button theme-accent-shadow grid h-10 w-10 place-items-center rounded-2xl text-lg font-extrabold" aria-hidden="true">✓</span>
+            <div className="leading-tight">
+              <span className="theme-text-primary block text-base font-extrabold tracking-tight sm:text-lg">Taskflow</span>
+              <span className="theme-text-muted hidden text-[10px] font-medium tracking-wide sm:block">A little more focus, every day</span>
+            </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
             <AppearanceControls
@@ -54,7 +63,7 @@ const TodoApp = ({ hasuraUrl }) => {
                   {user?.name || user?.email || 'My account'}
                 </span>
                 <button
-                  className="theme-control inline-flex min-h-[38px] items-center justify-center rounded-lg border bg-transparent px-3 text-[13px] font-semibold transition"
+                  className="theme-control inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border bg-transparent px-3.5 text-[13px] font-semibold transition hover:-translate-y-0.5"
                   onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
                   type="button"
                 >
@@ -67,13 +76,13 @@ const TodoApp = ({ hasuraUrl }) => {
       </header>
 
       {isLoading ? (
-        <main className="theme-text-secondary flex min-h-[calc(100vh-76px)] flex-col items-center justify-center gap-3 px-6 py-8 text-sm" aria-live="polite">
+        <main id="main-content" tabIndex={-1} className="theme-text-secondary flex min-h-[calc(100vh-76px)] flex-col items-center justify-center gap-3 px-6 py-8 text-sm" aria-live="polite">
           <span className="theme-spinner h-5 w-5 animate-spin rounded-full border-2 motion-reduce:animate-none" aria-hidden="true" />
           <p>Checking your session…</p>
         </main>
       ) : error ? (
-        <main className="flex min-h-[calc(100vh-76px)] items-center justify-center px-6 py-8">
-          <section className="theme-surface w-full max-w-lg rounded-3xl border p-8 shadow-2xl shadow-slate-900/5 sm:p-11" role="alert">
+        <main id="main-content" tabIndex={-1} className="flex min-h-[calc(100vh-76px)] items-center justify-center px-6 py-8">
+          <section className="theme-surface w-full max-w-lg rounded-[2rem] border p-8 shadow-2xl shadow-slate-900/10 sm:p-11" role="alert">
             <p className="theme-error-title mb-3 text-[10px] font-extrabold tracking-[0.14em]">SIGN-IN ISSUE</p>
             <h1 className="theme-text-primary text-3xl font-bold tracking-tight">We couldn’t verify your session</h1>
             <p className="theme-text-secondary mb-6 mt-4 break-words text-sm leading-6">{error.message}</p>
@@ -83,11 +92,12 @@ const TodoApp = ({ hasuraUrl }) => {
           </section>
         </main>
       ) : !isAuthenticated ? (
-        <main className="flex min-h-[calc(100vh-76px)] items-center justify-center px-6 py-8">
-          <section className="theme-surface w-full max-w-lg rounded-3xl border p-8 shadow-2xl shadow-slate-900/5 sm:p-11">
-            <p className="theme-text-muted mb-3 text-[10px] font-extrabold tracking-[0.14em]">A CLEARER DAY STARTS HERE</p>
-            <h1 className="theme-text-primary text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl">Make room for what matters.</h1>
-            <p className="theme-text-secondary mb-6 mt-4 text-sm leading-6">
+        <main id="main-content" tabIndex={-1} className="flex min-h-[calc(100vh-76px)] items-center justify-center px-6 py-8">
+          <section className="theme-surface w-full max-w-xl rounded-[2rem] border p-8 shadow-2xl shadow-slate-900/10 sm:p-12">
+            <span className="theme-accent-soft theme-accent-text mb-6 grid h-12 w-12 place-items-center rounded-2xl text-xl font-bold" aria-hidden="true">✦</span>
+            <p className="theme-text-muted mb-3 text-[10px] font-extrabold tracking-[0.18em]">A CLEARER DAY STARTS HERE</p>
+            <h1 className="theme-text-primary text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">Make room for what matters.</h1>
+            <p className="theme-text-secondary mb-7 mt-5 max-w-md text-sm leading-6 sm:text-base">
               Sign in to see your personal tasks. Your list is protected by your account.
             </p>
             <button className="theme-accent-button theme-accent-shadow inline-flex min-h-12 items-center justify-center gap-3 rounded-xl px-5 text-sm font-bold transition hover:-translate-y-0.5" onClick={() => loginWithRedirect()} type="button">

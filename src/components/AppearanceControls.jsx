@@ -1,16 +1,16 @@
 const ACCENT_PALETTES = [
   { id: 'indigo', label: 'Indigo', color: '#4f46e5' },
   { id: 'blue', label: 'Blue', color: '#2563eb' },
-  { id: 'emerald', label: 'Emerald', color: '#059669' },
-  { id: 'rose', label: 'Rose', color: '#e11d48' },
+  { id: 'emerald', label: 'Emerald', color: '#047857' },
+  { id: 'rose', label: 'Rose', color: '#be123c' },
   { id: 'amber', label: 'Amber', color: '#b45309' },
 ];
 
 const AppearanceControls = ({ theme, onThemeChange, accent, onAccentChange }) => (
   <details className="relative shrink-0">
-    <summary className="theme-control flex min-h-[38px] cursor-pointer list-none items-center gap-2 rounded-lg border px-3 text-[13px] font-semibold transition">
+    <summary aria-label="Appearance settings" className="theme-control flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border px-3 text-[13px] font-semibold transition">
       <span aria-hidden="true">◐</span>
-      <span>Appearance</span>
+      <span className="hidden sm:inline">Appearance</span>
     </summary>
     <div className="theme-surface absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border p-4 shadow-xl">
       <fieldset>
@@ -19,7 +19,7 @@ const AppearanceControls = ({ theme, onThemeChange, accent, onAccentChange }) =>
           {['light', 'dark'].map((option) => (
             <button
               aria-pressed={theme === option}
-              className={`theme-option min-h-9 rounded-lg border px-3 text-xs font-semibold capitalize transition ${theme === option ? 'theme-option-active' : ''}`}
+              className={`theme-option min-h-11 rounded-lg border px-3 text-xs font-semibold capitalize transition ${theme === option ? 'theme-option-active' : ''}`}
               key={option}
               onClick={() => onThemeChange(option)}
               type="button"
@@ -37,7 +37,7 @@ const AppearanceControls = ({ theme, onThemeChange, accent, onAccentChange }) =>
             <button
               aria-label={`Use ${palette.label} accent`}
               aria-pressed={accent === palette.id}
-              className={`theme-swatch grid h-8 w-8 place-items-center rounded-full transition ${accent === palette.id ? 'theme-swatch-selected' : ''}`}
+              className={`theme-swatch grid h-11 w-11 shrink-0 place-items-center rounded-full transition ${accent === palette.id ? 'theme-swatch-selected' : ''}`}
               key={palette.id}
               onClick={() => onAccentChange(palette.id)}
               style={{ backgroundColor: palette.color }}
