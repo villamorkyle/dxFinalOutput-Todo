@@ -1,6 +1,6 @@
 import { ApolloProvider } from '@apollo/client';
 import { useAuth0 } from '@auth0/auth0-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import AppearanceControls, { ACCENT_PALETTES } from './components/AppearanceControls';
 import TaskDashboard from './components/TaskDashboard';
 import createApolloClient from './lib/createApolloClient';
@@ -22,11 +22,31 @@ const TodoApp = ({ hasuraUrl }) => {
     const savedAccent = window.localStorage.getItem('taskflow-accent');
     return ACCENT_PALETTES.some(({ id }) => id === savedAccent) ? savedAccent : 'indigo';
   });
+  const [loginStarting, setLoginStarting] = useState(false);
+  const [loginStartError, setLoginStartError] = useState('');
+  const loginStarted = useRef(false);
 
   const client = useMemo(
     () => createApolloClient({ uri: hasuraUrl, getAccessTokenSilently }),
     [getAccessTokenSilently, hasuraUrl]
   );
+
+  const startLogin = async (authorizationParams = {}) => {
+    if (loginStarted.current) return;
+
+    loginStarted.current = true;
+    setLoginStarting(true);
+    setLoginStartError('');
+    try {
+      await loginWithRedirect({ authorizationParams });
+    } catch (loginError) {
+      loginStarted.current = false;
+      setLoginStarting(false);
+      setLoginStartError(
+        loginError instanceof Error ? loginError.message : 'Please try again.'
+      );
+    }
+  };
 
   useEffect(() => {
     window.localStorage.setItem('taskflow-theme', theme);
@@ -86,8 +106,9 @@ const TodoApp = ({ hasuraUrl }) => {
             <p className="theme-error-title mb-3 text-[10px] font-extrabold tracking-[0.14em]">SIGN-IN ISSUE</p>
             <h1 className="theme-text-primary text-3xl font-bold tracking-tight">We couldn’t verify your session</h1>
             <p className="theme-text-secondary mb-6 mt-4 break-words text-sm leading-6">{error.message}</p>
-            <button className="theme-accent-button theme-accent-shadow inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold transition hover:-translate-y-0.5" onClick={() => loginWithRedirect()} type="button">
-              Try signing in again
+            {loginStartError && <p className="theme-error-text mb-4 text-sm" role="alert">{loginStartError}</p>}
+            <button className="theme-accent-button theme-accent-shadow inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60" disabled={loginStarting} onClick={() => startLogin()} type="button">
+              {loginStarting ? 'Opening sign-in…' : 'Try signing in again'}
             </button>
           </section>
         </main>
@@ -98,12 +119,17 @@ const TodoApp = ({ hasuraUrl }) => {
             <p className="theme-text-muted mb-3 text-[10px] font-extrabold tracking-[0.18em]">A CLEARER DAY STARTS HERE</p>
             <h1 className="theme-text-primary text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">Make room for what matters.</h1>
             <p className="theme-text-secondary mb-7 mt-5 max-w-md text-sm leading-6 sm:text-base">
-              Sign in to see your personal tasks. Your list is protected by your account.
+              Sign in or create an account to see your personal tasks. Your list is protected by your account.
             </p>
-            <button className="theme-accent-button theme-accent-shadow inline-flex min-h-12 items-center justify-center gap-3 rounded-xl px-5 text-sm font-bold transition hover:-translate-y-0.5" onClick={() => loginWithRedirect()} type="button">
-              Continue with Auth0
-              <span aria-hidden="true">→</span>
-            </button>
+            {loginStartError && <p className="theme-error-text mb-4 text-sm" role="alert">{loginStartError}</p>}
+            <div className="flex flex-wrap gap-3">
+              <button className="theme-accent-button theme-accent-shadow inline-flex min-h-12 items-center justify-center gap-3 rounded-xl px-5 text-sm font-bold transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60" disabled={loginStarting} onClick={() => startLogin()} type="button">
+                {loginStarting ? 'Opening sign-in…' : 'Sign in'}
+              </button>
+              <button className="theme-control inline-flex min-h-12 items-center justify-center rounded-xl border bg-transparent px-5 text-sm font-bold transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60" disabled={loginStarting} onClick={() => startLogin({ screen_hint: 'signup' })} type="button">
+                Create account
+              </button>
+            </div>
           </section>
         </main>
       ) : (

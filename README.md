@@ -16,6 +16,12 @@ Create a production build with `npm run build`; run tests with `npm test -- --wa
 
 The `.env.local` file is ignored by Git. Values prefixed with `REACT_APP_` are included in browser code and are public. Never put an Auth0 client secret or a Hasura admin secret in a React environment variable.
 
+### Auth0 signup and session errors
+
+The sign-in page has a separate **Create account** action. If Auth0 displays “session not found” during signup, use the app's sign-in page to start again rather than refreshing or revisiting the Auth0 page, and avoid starting multiple sign-in attempts. If the app was opened inside a social app's embedded browser, open it in the device's regular browser and retry.
+
+Also verify in the Auth0 Dashboard that the database connection allows signups, and that the Single Page Application's Allowed Callback URLs, Allowed Logout URLs, and Allowed Web Origins include the exact origin where this app is hosted. `http://localhost:3000` only covers local development.
+
 ## Auth0 and Hasura setup
 
 The app sends an Auth0 access token to Hasura. It intentionally does not use a Hasura admin secret in the browser.
