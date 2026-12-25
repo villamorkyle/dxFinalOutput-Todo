@@ -126,6 +126,18 @@
   .theme-accent-dot {
     background-color: var(--accent);
     box-shadow: 0 0 0 4px var(--accent-soft);
+    isolation: isolate;
+    position: relative;
+  }
+
+  .theme-accent-dot::after {
+    animation: accentRadar 1.8s ease-out infinite;
+    border: 1px solid var(--accent);
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
   }
 
   .theme-stat-card {
@@ -348,6 +360,18 @@
   100% {
     opacity: 0;
     transform: translateY(-4px);
+  }
+}
+
+@keyframes accentRadar {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(4);
   }
 }
 

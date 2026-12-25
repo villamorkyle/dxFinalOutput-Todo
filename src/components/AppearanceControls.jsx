@@ -12,7 +12,7 @@ const AppearanceControls = ({ theme, onThemeChange, accent, onAccentChange }) =>
       <span aria-hidden="true">◐</span>
       <span className="hidden sm:inline">Appearance</span>
     </summary>
-    <div className="theme-surface absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border p-4 shadow-xl">
+    <div className="theme-surface absolute right-0 top-full z-50 mt-2 w-72 rounded-2xl border p-4 shadow-xl">
       <fieldset>
         <legend className="theme-text-secondary mb-2 text-xs font-bold">Color mode</legend>
         <div className="grid grid-cols-2 gap-2">
@@ -32,7 +32,7 @@ const AppearanceControls = ({ theme, onThemeChange, accent, onAccentChange }) =>
 
       <fieldset className="mt-4">
         <legend className="theme-text-secondary mb-2 text-xs font-bold">Accent color</legend>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between gap-2">
           {ACCENT_PALETTES.map((palette) => (
             <button
               aria-label={`Use ${palette.label} accent`}
